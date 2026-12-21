@@ -16,6 +16,25 @@
       ],
       "published": "2026-12-21T08:56:00",
       "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-21-hrudnya?lang=uk"
+    },
+    {
+      "date": "2026-12-22",
+      "outages": [
+        [
+          "06:00",
+          "08:00"
+        ],
+        [
+          "10:00",
+          "12:00"
+        ],
+        [
+          "17:00",
+          "20:00"
+        ]
+      ],
+      "published": "2026-12-21T21:58:00",
+      "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-22-hrudnya?lang=uk"
     }
   ]
 }
