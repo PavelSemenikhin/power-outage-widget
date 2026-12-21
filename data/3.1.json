@@ -1,0 +1,29 @@
+{
+  "queue": "3.1",
+  "region": "Cherkasy",
+  "days": [
+    {
+      "date": "2026-12-21",
+      "outages": [
+        [
+          "00:00",
+          "02:00"
+        ],
+        [
+          "06:00",
+          "08:00"
+        ],
+        [
+          "11:00",
+          "13:00"
+        ],
+        [
+          "16:00",
+          "20:00"
+        ]
+      ],
+      "published": "2026-12-20T20:16:00",
+      "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-21-hrudnya?lang=uk"
+    }
+  ]
+}
