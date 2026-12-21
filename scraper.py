@@ -2,7 +2,7 @@
 
 The Cherkasyoblenergo website is backed by a JSON API. Every evening the
 company publishes a news post with the schedule for the next day, titled
-"Графік погодинних відключень (ГПВ) на <day> <month>". This script finds
+"Hourly outage schedule for <day> <month>" in Ukrainian. This script finds
 the posts for today and tomorrow, extracts the queue and writes:
 
     data/3.1.json   full data
