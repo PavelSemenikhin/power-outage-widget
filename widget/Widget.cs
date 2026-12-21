@@ -521,7 +521,10 @@ namespace PowerOutageWidget
         void OnMouseDown(object sender, MouseButtonEventArgs e)
         {
             if (e.ClickCount == 2) { Fetch(true); return; }
-            DragMove();
+            // A very short click can end before DragMove starts, and DragMove then throws
+            if (e.LeftButton != MouseButtonState.Pressed) return;
+            try { DragMove(); }
+            catch (InvalidOperationException) { return; }
             SavePlacement();
             SendToBack();
         }
