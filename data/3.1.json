@@ -3,23 +3,23 @@
   "region": "Cherkasy",
   "days": [
     {
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "outages": [
         [
           "06:00",
           "08:00"
         ],
         [
-          "10:00",
-          "12:00"
+          "16:00",
+          "18:00"
         ],
         [
-          "17:00",
-          "20:00"
+          "22:00",
+          "24:00"
         ]
       ],
-      "published": "2026-12-21T21:58:00",
-      "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-22-hrudnya?lang=uk"
+      "published": "2026-12-22T21:26:00",
+      "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-23-hrudnya?lang=uk"
     }
   ]
 }
