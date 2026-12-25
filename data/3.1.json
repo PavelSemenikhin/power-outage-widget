@@ -12,6 +12,17 @@
       ],
       "published": "2026-12-24T20:26:00",
       "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-25-hrudnya?lang=uk"
+    },
+    {
+      "date": "2026-12-26",
+      "outages": [
+        [
+          "15:00",
+          "17:00"
+        ]
+      ],
+      "published": "2026-12-25T21:21:00",
+      "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-26-hrudnya?lang=uk"
     }
   ]
 }
