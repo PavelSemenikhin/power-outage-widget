@@ -3,25 +3,6 @@
   "region": "Cherkasy",
   "days": [
     {
-      "date": "2026-12-24",
-      "outages": [
-        [
-          "10:00",
-          "12:00"
-        ],
-        [
-          "16:00",
-          "18:00"
-        ],
-        [
-          "22:00",
-          "24:00"
-        ]
-      ],
-      "published": "2026-12-23T21:46:00",
-      "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-24-hrudnya?lang=uk"
-    },
-    {
       "date": "2026-12-25",
       "outages": [
         [
