@@ -85,6 +85,7 @@ namespace PowerOutageWidget
         public Power Power;
         public string Title;
         public string Next;
+        public bool Chill; // nothing to wait for today: no outages or no schedule
 
         public static Status At(Schedule schedule, DateTime now, bool online)
         {
@@ -93,8 +94,10 @@ namespace PowerOutageWidget
             {
                 if (schedule == null)
                     return new Status { Title = online ? "Завантаження…" : "Немає даних", Next = online ? "" : "немає зв'язку з GitHub" };
-                return new Status { Title = "Графіка немає", Next = "на сьогодні ще не опубліковано" };
+                return new Status { Chill = true, Title = "Чилимо", Next = "графіка на сьогодні немає  ·  вайбуємо" };
             }
+            if (today.Count == 0)
+                return new Status { Chill = true, Power = Power.On, Title = "Чилимо", Next = "0 годин без світла  ·  вайбуємо" };
 
             var tomorrow = schedule.For(now.AddDays(1));
             // Both days on one axis in minutes from today's midnight, neighbours merged:
@@ -180,6 +183,8 @@ namespace PowerOutageWidget
             tomorrow = new TextBlock(), footer = new TextBlock();
         readonly Canvas bar = new Canvas { Height = 8, ClipToBounds = false };
         readonly Grid barHost = new Grid();
+        readonly StackPanel headline = new StackPanel { Orientation = Orientation.Horizontal };
+        readonly FrameworkElement smiley = BuildSmiley();
         readonly Border nowMarker = new Border { Width = 3, Height = 14, CornerRadius = new CornerRadius(1.5), Background = Brushes.White };
         readonly FrameworkElement[] animated;
         readonly double ratio; // height / width of the card
@@ -204,7 +209,7 @@ namespace PowerOutageWidget
             TextOptions.SetTextFormattingMode(this, TextFormattingMode.Ideal);
             TextOptions.SetTextRenderingMode(this, TextRenderingMode.ClearType);
 
-            animated = new FrameworkElement[] { title, next, barHost, today, tomorrow };
+            animated = new FrameworkElement[] { headline, next, barHost, today, tomorrow };
             var card = BuildCard();
             Render(false);
             card.Measure(new Size(BaseWidth, double.PositiveInfinity));
@@ -240,9 +245,11 @@ namespace PowerOutageWidget
             header.Children.Add(Label(new TextBlock { Text = "Черкаси · черга 3.1" }, 12.5, Dim, FontWeights.Normal));
             stack.Children.Add(header);
 
-            stack.Children.Add(Label(title, 30, Gray, FontWeights.SemiBold));
+            headline.Children.Add(Label(title, 30, Gray, FontWeights.SemiBold));
             title.Foreground = accent;
             title.Margin = new Thickness(-1, -2, 0, 0);
+            headline.Children.Add(smiley);
+            stack.Children.Add(headline);
             stack.Children.Add(Label(next, 15, Text, FontWeights.Normal));
 
             barHost.Margin = new Thickness(0, 14, 0, 4);
@@ -299,6 +306,30 @@ namespace PowerOutageWidget
             content.Children.Add(stack);
             root.Children.Add(content);
             return root;
+        }
+
+        // Drawn by hand because WPF renders emoji in one colour
+        static FrameworkElement BuildSmiley()
+        {
+            var dark = new SolidColorBrush(Color.FromRgb(40, 30, 45));
+            var face = new Canvas { Width = 32, Height = 32 };
+            face.Children.Add(new Ellipse { Width = 32, Height = 32, Fill = new SolidColorBrush(Color.FromRgb(255, 205, 66)) });
+            face.Children.Add(new System.Windows.Shapes.Path
+            {
+                Data = Geometry.Parse("M1.5 10 H30.5 V12 L28 12.5 C28 17 26.5 19 23 19 C19.5 19 18 16.5 17.5 13 H14.5 C14 16.5 12.5 19 9 19 C5.5 19 4 17 4 12.5 L1.5 12 Z"),
+                Fill = dark,
+            });
+            face.Children.Add(new System.Windows.Shapes.Path
+            {
+                Data = Geometry.Parse("M9 22.5 C12 27.5 20 27.5 24 21.5"),
+                Stroke = dark, StrokeThickness = 2.2,
+                StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round,
+            });
+            return new Viewbox
+            {
+                Width = 28, Height = 28, Child = face, Visibility = Visibility.Collapsed,
+                VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(10, 2, 0, 0),
+            };
         }
 
         static TextBlock Label(TextBlock block, double size, Color color, FontWeight weight)
@@ -381,6 +412,7 @@ namespace PowerOutageWidget
             var status = Status.At(schedule, now, online);
             title.Text = status.Title;
             next.Text = status.Next;
+            smiley.Visibility = status.Chill ? Visibility.Visible : Visibility.Collapsed;
             var todays = schedule == null ? null : schedule.For(now);
             today.Text = "Сьогодні:  " + (todays == null ? "—" : Status.Intervals(todays));
             tomorrow.Text = "Завтра:  " + Status.Intervals(schedule == null ? null : schedule.For(now.AddDays(1)));

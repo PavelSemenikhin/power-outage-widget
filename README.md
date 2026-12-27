@@ -8,6 +8,8 @@ now, when it changes next, and the full schedule for today and tomorrow.
 
 - **Live status**: green when the power is on, red when it is off, with a
   countdown to the next switch ("on at 08:00 · in 1 h 5 min").
+- **Chill mode**: a smiley in sunglasses instead of a countdown on days with no
+  outages or no schedule.
 - **24-hour timeline** with outage segments and a marker for the current time.
 - **Tomorrow's schedule** appears as soon as the company publishes it.
 - **Smooth animations** that run at your monitor's refresh rate (180 fps on a
@@ -41,7 +43,7 @@ Desktop widget (WPF)
    reads the latest posts from the site's JSON API, picks the newest post for
    today and for tomorrow (updated schedules replace earlier ones), and extracts
    the time intervals for queue 3.1 from the post body. Cancellation notices
-   become "no outages"; any unknown layout fails the run loudly instead of
+   and schedules that leave the queue out become "no outages"; any unknown layout fails the run loudly instead of
    publishing wrong data.
 2. **Pipeline** (`.github/workflows/update.yml`). Runs the tests and the scraper
    every 15 minutes and commits `data/` only when the schedule changed. The
