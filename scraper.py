@@ -75,7 +75,10 @@ def schedule_date(title, published_at):
 
 
 def parse_queue(markup, queue=QUEUE):
-    """Outage intervals of one queue, e.g. [("06:00", "08:00")]. An empty list means no outages."""
+    """Outage intervals of one queue, e.g. [("06:00", "08:00")]. An empty list means no outages.
+
+    On mild days the post lists only the queues that will be switched off.
+    """
     text = to_text(markup)
     labels = list(QUEUE_LABEL.finditer(text))
     if not labels:
@@ -90,7 +93,9 @@ def parse_queue(markup, queue=QUEUE):
                 (f"{int(h1):02d}:{m1}", f"{int(h2):02d}:{m2}")
                 for h1, m1, h2, m2 in INTERVAL.findall(segment)
             ]
-    raise ScheduleFormatError(f"queue {queue} is missing")
+    if not INTERVAL.search(text, labels[0].end()):
+        raise ScheduleFormatError(f"queue {queue} is missing and no other queue has intervals")
+    return []
 
 
 def latest_posts(today):

@@ -28,9 +28,13 @@ class ParseQueueTest(unittest.TestCase):
         with self.assertRaises(scraper.ScheduleFormatError):
             scraper.parse_queue("<p>Шановні споживачі!</p>", "3.1")
 
-    def test_missing_queue_is_an_error(self):
+    def test_unlisted_queue_has_no_outages(self):
+        post = "<p>1.1&nbsp;<span>16</span>:00 - 18:00</p><p>2.1 18:00 - 20:00</p><p>5.1 16:00 - 18:00</p>"
+        self.assertEqual(scraper.parse_queue(post, "3.1"), [])
+
+    def test_queues_without_intervals_are_an_error(self):
         with self.assertRaises(scraper.ScheduleFormatError):
-            scraper.parse_queue("<p>1.1 08:00 - 10:00</p>", "3.1")
+            scraper.parse_queue("<p>1.1, 2.1, 5.1</p>", "3.1")
 
 
 class ScheduleDateTest(unittest.TestCase):
