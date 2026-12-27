@@ -3,12 +3,6 @@
   "region": "Cherkasy",
   "days": [
     {
-      "date": "2026-12-27",
-      "outages": [],
-      "published": "2026-12-26T21:56:00",
-      "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-27-hrudnya?lang=uk"
-    },
-    {
       "date": "2026-12-28",
       "outages": [
         [
