@@ -7,6 +7,25 @@
       "outages": [],
       "published": "2026-12-26T21:56:00",
       "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-27-hrudnya?lang=uk"
+    },
+    {
+      "date": "2026-12-28",
+      "outages": [
+        [
+          "07:00",
+          "09:00"
+        ],
+        [
+          "13:00",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "20:00"
+        ]
+      ],
+      "published": "2026-12-27T20:27:00",
+      "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-28-hrudnya?lang=uk"
     }
   ]
 }
