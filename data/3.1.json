@@ -3,19 +3,23 @@
   "region": "Cherkasy",
   "days": [
     {
-      "date": "2026-12-31",
+      "date": "2027-01-01",
       "outages": [
+        [
+          "02:00",
+          "04:00"
+        ],
+        [
+          "10:00",
+          "12:00"
+        ],
         [
           "16:00",
           "18:00"
-        ],
-        [
-          "22:00",
-          "24:00"
         ]
       ],
-      "published": "2026-12-31T16:53:00",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-31-hrudnya-3?lang=uk"
+      "published": "2026-12-31T19:55:00",
+      "source": "https://www.cherkasyoblenergo.com/media/hrafik-pohodynnykh-vidklyuchen-hpv-na-1-sichnya?lang=uk"
     }
   ]
 }
