@@ -3,21 +3,6 @@
   "region": "Cherkasy",
   "days": [
     {
-      "date": "2027-01-01",
-      "outages": [
-        [
-          "09:30",
-          "11:30"
-        ],
-        [
-          "15:00",
-          "17:00"
-        ]
-      ],
-      "published": "2027-01-01T10:50:00",
-      "source": "https://www.cherkasyoblenergo.com/media/onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-1-sichnya-1?lang=uk"
-    },
-    {
       "date": "2027-01-02",
       "outages": [
         [
